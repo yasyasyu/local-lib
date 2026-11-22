@@ -30,14 +30,15 @@
 | `trie.py` | 文字列Trie木、およびXORクエリ用のBinaryTrie |
 | `fenwick_tree_2d.py` | 2次元Fenwick Tree（点更新・矩形和取得。列方向に`ac-library-python`の`FenwickTree`を使う） |
 | `segment_tree_2d.py` | 2次元セグメント木（点更新・矩形集約、任意の可換モノイド用。列方向に`ac-library-python`の`SegTree`を使う） |
+| `rollback_segtree.py` | rollback（undo）可能なセグメント木（「各 i について一部の点だけ変えて集約し、元に戻す」用。`ac-library-python`の`SegTree`を使う） |
 | `dual_segtree.py` | 双対セグメント木（区間作用・1点取得。`LazySegTree`から区間集約を除いたもの。`ac-library-python`には無いため実装） |
 | `sparse_table.py` | Sparse Table（変更のない配列の区間min/max/gcdなどをO(1)で取得。冪等な演算のみ） |
 | `wavelet_matrix.py` | ウェーブレット行列（変更のない整数列の区間k番目・値の範囲の個数・前後の値をO(log σ)で取得） |
 
 セグメント木・遅延セグメント木・Fenwick Tree（1次元）など`ac-library-python`にある機能は実装せず、
-[USAGE_SegTree.md](USAGE_SegTree.md)に使い方一覧をまとめている。`fenwick_tree_2d.py`と
-`segment_tree_2d.py`は、列方向の1次元構造として`ac-library-python`の`FenwickTree`/`SegTree`を
-そのまま利用しているため、この2ファイルだけ`ac-library-python`が必要
+[USAGE_SegTree.md](USAGE_SegTree.md)に使い方一覧をまとめている。`fenwick_tree_2d.py`・
+`segment_tree_2d.py`・`rollback_segtree.py`は、中身に`ac-library-python`の`FenwickTree`/`SegTree`を
+そのまま利用しているため、この3ファイルだけ`ac-library-python`が必要
 （他のファイルは標準ライブラリのみで動作する）。
 
 ### グラフ・木
