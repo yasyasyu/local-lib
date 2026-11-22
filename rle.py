@@ -13,8 +13,5 @@ def rle(S: Iterable[T]) -> list[tuple[T, int]]:
 
     https://github.com/yasyasyu/local-lib/blob/master/rle.py
     """
-    ret = []
-    for k, v in groupby(S):
-        ret.append((k, len(list(v))))
 
-    return ret
+    return [(k, len(list(v))) for k, v in groupby(S)]
