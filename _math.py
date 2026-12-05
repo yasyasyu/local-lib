@@ -36,28 +36,67 @@ def Eratosthenes(N: int) -> list[int]:
 
 
 def prime_factorize(N: int) -> dict[int, int]:
-    """Nを素因数分解し、{素数: 指数} の defaultdict を返す。O(sqrt(N))
-    prime_factorize(360)     # {2: 3, 3: 2, 5: 1}
+    """Nを素因数分解し、{素数: 指数} の dict を素数の昇順で返す。O(sqrt(N))
+
+    戻り値は普通の dict なので、含まれない素数を引くと KeyError になる。
+    指数 0 として扱いたいときは ``exponent_of.get(p, 0)`` と書く。
+
+    使い方::
+
+        prime_factorize(360)     # {2: 3, 3: 2, 5: 1}
 
     https://github.com/yasyasyu/local-lib/blob/master/_math.py
     """
-    from collections import defaultdict
-
-    prime: defaultdict[int, int] = defaultdict(int)
+    exponent_of: dict[int, int] = {}
+    exponent = 0
     while N % 2 == 0:
-        prime[2] += 1
+        exponent += 1
         N //= 2
+    if exponent:
+        exponent_of[2] = exponent
+    # 2 で割り切ったので、奇数だけ試せばよい
     factor = 3
     while factor * factor <= N:
         if N % factor == 0:
-            prime[factor] += 1
-            N //= factor
-        else:
-            factor += 2
+            exponent = 0
+            while N % factor == 0:
+                exponent += 1
+                N //= factor
+            exponent_of[factor] = exponent
+        factor += 2
     if N != 1:
-        prime[N] += 1
+        exponent_of[N] = 1
 
-    return prime
+    return exponent_of
+
+
+def distinct_prime_factors(N: int) -> list[int]:
+    """Nの素因数を、重複なしで昇順に列挙する。O(sqrt(N))
+
+    指数がいらないときは prime_factorize より軽い。
+
+    使い方::
+
+        distinct_prime_factors(360)    # [2, 3, 5]
+
+    https://github.com/yasyasyu/local-lib/blob/master/_math.py
+    """
+    primes: list[int] = []
+    if N % 2 == 0:
+        primes.append(2)
+        while N % 2 == 0:
+            N //= 2
+    # 2 で割り切ったので、奇数だけ試せばよい
+    factor = 3
+    while factor * factor <= N:
+        if N % factor == 0:
+            primes.append(factor)
+            while N % factor == 0:
+                N //= factor
+        factor += 2
+    if N > 1:
+        primes.append(N)
+    return primes
 
 
 def section_prime_sieve(L: int, R: int) -> list[bool]:

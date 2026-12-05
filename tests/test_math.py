@@ -6,7 +6,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from _math import divisors, Eratosthenes, prime_factorize, section_prime_sieve
+from _math import (
+    divisors,
+    distinct_prime_factors,
+    Eratosthenes,
+    prime_factorize,
+    section_prime_sieve,
+)
 
 
 def is_prime(n: int) -> bool:
@@ -58,6 +64,18 @@ class TestPrimeFactorize(unittest.TestCase):
 
     def test_factorize_one(self):
         self.assertEqual(dict(prime_factorize(1)), {})
+
+
+class TestDistinctPrimeFactors(unittest.TestCase):
+    def test_examples(self):
+        self.assertEqual(distinct_prime_factors(360), [2, 3, 5])
+        self.assertEqual(distinct_prime_factors(17), [17])
+        self.assertEqual(distinct_prime_factors(1), [])
+        self.assertEqual(distinct_prime_factors(2**10), [2])
+
+    def test_matches_prime_factorize(self):
+        for n in range(1, 3000):
+            self.assertEqual(distinct_prime_factors(n), sorted(prime_factorize(n)), n)
 
 
 class TestSectionPrimeSieve(unittest.TestCase):
