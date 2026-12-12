@@ -115,7 +115,7 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| `deciding_binary_search.py` | 答えで二分探索するテンプレート（`is_ok`は問題ごとに書き換える。配列上の二分探索は`array_binary_search.py`） |
+| `decision_binary_search.py` | 答えで二分探索する（めぐる式。判定関数`is_ok`を引数で渡す。配列上の二分探索は`array_binary_search.py`） |
 | `experiment.py` | 考察のための実験用の道具（小さい入力の全列挙・操作の全探索・表示・全探索との比較。ローカル専用） |
 | `experiment_template.py` | 実験用テンプレート（`d:\work`で`.\exp.ps1`を実行すると`exp.py`として作られる。`brute`/`solve`を書き換えて使う） |
 | `review.py` | 考察の振り返りノート（`REVIEW_NOTES.md`）に記録するスクリプト（`d:\work`で`.\review.ps1`から使う。解き直す日の管理・型ごとの集計） |
