@@ -102,7 +102,7 @@
 | `cumulative_sum_2d.py` | 2次元累積和 |
 | `compress.py` | 座標圧縮 |
 | `lis.py` | 最長増加部分列（各要素で終わる長さ・復元。狭義/広義を選べる） |
-| `inversion_count.py` | 転倒数（マージソートで数える。座標圧縮不要） |
+| `inversion_count.py` | 転倒数（`FenwickTree`で数える。座標圧縮は中で行う） |
 | `cmp_sort.py` | 比較関数を渡せる安定ソート（PyPyでは`cmp_to_key`より数倍速いマージソート） |
 | `comparators.py` | 比較関数の部品集（分数の比較`frac_cmp`、連結の比較`concat_cmp`、交換論法`exchange_cmp`、組み合わせ用の`key_cmp`/`reverse_cmp`/`then_cmp`、順序の検査`check_cmp`） |
 | `array_binary_search.py` | 配列上の二分探索（比較関数を渡せる`lower_bound`/`upper_bound`、述語で区切る`partition_point`） |

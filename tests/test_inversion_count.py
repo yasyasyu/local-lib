@@ -1,13 +1,22 @@
-"""inversion_count.pyのテストコード"""
+"""inversion_count.pyのテストコード
 
+inversion_count.pyは `from .compress import compress` という相対インポートを
+使っているため、パッケージとしてインポートする必要がある。
+親ディレクトリをsys.pathに追加し、フォルダ名前空間パッケージ経由で読み込む。
+"""
+
+import importlib
 import random
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+_LIB_DIR = Path(__file__).parent.parent
+sys.path.insert(0, str(_LIB_DIR.parent))
 
-from inversion_count import inversion_count
+inversion_count = importlib.import_module(
+    f"{_LIB_DIR.name}.inversion_count"
+).inversion_count
 
 
 def brute(a):
