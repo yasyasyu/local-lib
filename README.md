@@ -28,7 +28,7 @@
 | `persistent_stack.py` | 永続スタック |
 | `li_chao_tree.py` | Li Chao Tree（直線群の最小値クエリ） |
 | `trie.py` | 文字列Trie木、およびXORクエリ用のBinaryTrie |
-| `fenwick_tree_2d.py` | 2次元Fenwick Tree（点更新・矩形和取得。列方向に`ac-library-python`の`FenwickTree`を使う） |
+| `fenwick_tree_2d.py` | 2次元Fenwick Tree（点更新・矩形和取得。列方向に`ac-library-python`の`FenwickTree`を使う）。座標が疎なとき用の`SparseFenwickTree2D`（更新する点を先に渡し、必要なところだけ作る）も同じファイルにある |
 | `segment_tree_2d.py` | 2次元セグメント木（点更新・矩形集約、任意の可換モノイド用。列方向に`ac-library-python`の`SegTree`を使う） |
 | `rollback_segtree.py` | rollback（undo）可能なセグメント木（「各 i について一部の点だけ変えて集約し、元に戻す」用。`ac-library-python`の`SegTree`を使う） |
 | `dual_segtree.py` | 双対セグメント木（区間作用・1点取得。`LazySegTree`から区間集約を除いたもの。`ac-library-python`には無いため実装） |
