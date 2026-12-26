@@ -34,6 +34,7 @@
 | `dual_segtree.py` | 双対セグメント木（区間作用・1点取得。`LazySegTree`から区間集約を除いたもの。`ac-library-python`には無いため実装） |
 | `sparse_table.py` | Sparse Table（変更のない配列の区間min/max/gcdなどをO(1)で取得。冪等な演算のみ） |
 | `wavelet_matrix.py` | ウェーブレット行列（変更のない整数列の区間k番目・値の範囲の個数・前後の値をO(log σ)で取得） |
+| `top2.py` | 値と属性の組の上位2つを保持する（「ある属性を除いた最大値」をO(1)で取得。可換モノイドなのでセグメント木にも載る） |
 
 セグメント木・遅延セグメント木・Fenwick Tree（1次元）など`ac-library-python`にある機能は実装せず、
 [USAGE_SegTree.md](USAGE_SegTree.md)に使い方一覧をまとめている。`fenwick_tree_2d.py`・

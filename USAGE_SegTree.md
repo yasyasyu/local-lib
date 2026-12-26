@@ -260,6 +260,81 @@ seg.apply(l, r, (0, c))  # 区間代入（RUQ相当）: x -> c
 
 いずれも乱数ブルートフォースで動作確認済み。
 
+## Top2 を載せる（属性が異なる上位2つ、`top2.py`）
+
+「区間の中で、属性が`k`のものを除いた最大値」を取りたいときは、`top2.py`の`Top2`をそのまま載せる。
+`Top2`は`merge`（= `Top2.op`）で併合できる可換モノイドで、単位元は空の`Top2()`。
+属性には「その要素のid」「グループ番号」「色」などを入れる。
+
+**SegTree（1点更新・区間取得）**
+
+```python
+from atcoder.segtree import SegTree
+from local_lib.top2 import Top2
+
+# values[i]: 値、colors[i]: 属性
+seg = SegTree(Top2.op, Top2(), [Top2(v, c) for v, c in zip(values, colors)])
+
+seg.set(i, Top2(x, color))           # 1点更新は新しい Top2 で置き換える
+top = seg.prod(l, r)                 # 区間[l, r)の上位2つ
+top.max_excluding(k)                 # 属性k以外の最大値（無ければ None）
+top.max_excluding(k, -1)             # 無いときの値を指定する
+top.value1 + top.value2              # 「属性の違う2つを選ぶ」ときの最大の和（value2 が None でないか確認）
+```
+
+**LazySegTree（区間作用・区間取得）**
+
+作用として載せられるのは、**全ての値に同じ単調非減少な関数をかけるもの**。大小関係が崩れないので、
+上位2つの属性はそのままで、値だけ変換すればよい（属性ごとの最大値にも同じ関数がかかるため）。
+例: 区間加算、0以上の数を掛ける、区間代入（定数関数）、chmax・chmin。
+負の数を掛けるなど大小が入れ替わる作用は載せられない（上位2つ以外のものが上がってくるため）。
+
+区間加算と区間代入をまとめて扱う、アフィン変換`x -> a*x + b`（`a >= 0`）の例:
+
+```python
+from atcoder.lazysegtree import LazySegTree
+from local_lib.top2 import Top2
+
+def mapping(f: tuple[int, int], x: Top2) -> Top2:
+    a, b = f
+    if x.value1 is None:             # 空の区間は空のまま
+        return x
+    if x.value2 is None:
+        return Top2(a * x.value1 + b, x.key1)
+    return Top2(a * x.value1 + b, x.key1, a * x.value2 + b, x.key2)
+
+def composition(f: tuple[int, int], g: tuple[int, int]) -> tuple[int, int]:
+    # g を先に適用してから f を適用する
+    a1, b1 = f
+    a2, b2 = g
+    return (a1 * a2, a1 * b2 + b1)
+
+seg = LazySegTree(
+    Top2.op, Top2(),
+    mapping, composition, (1, 0),    # 恒等変換 x -> 1*x + 0
+    [Top2(v, c) for v, c in zip(values, colors)],
+)
+seg.apply(l, r, (1, d))              # 区間[l, r)の値に d を足す
+seg.apply(l, r, (0, d))              # 区間[l, r)の値を d にする（属性はそのまま）
+seg.prod(l, r).max_excluding(k)
+```
+
+区間代入（`a = 0`）でも正しいのは、代入後は区間の値が全て`d`になり、属性の違う2つなら
+どれを選んでもよいから（`Top2`は区間にある異なる属性を2つ持っている）。
+区間加算だけなら、作用を`int`にして`mapping`で`f`を足し、`composition`を`f + g`、`id_`を`0`にすればよい。
+
+**注意**
+
+- 1点更新は`seg.set(i, Top2(...))`のように新しいオブジェクトで置き換える。
+- セグ木から取り出したもの（`get`・`prod`・`all_prod`の結果）には`add`しない。`get`と`all_prod`は木の中の
+  ノードそのものを返し、LazySegTreeの`prod(l, l)`は単位元そのものを返すので、木が壊れる。
+  取り出した結果にさらに値を足して考えたいときは、`seg.prod(l, r).merge(Top2(x, key))`のように`merge`で新しく作る。
+- `merge`は引数を変えず、必ず新しいオブジェクトを1つ作る。そのため単位元`Top2()`は1つを使い回してよい。
+- 速さ: N = Q = 2×10⁵ で、1点更新と区間取得を交互に行うと、PyPy で約2.3秒、CPython で約4.3秒
+  （タプル`(v1, k1, v2, k2)`と関数で書くと、PyPy 2.2秒・CPython 3.0秒）。PyPy なら`Top2`のままで十分。
+
+いずれも乱数ブルートフォースで動作確認済み（`tests/test_top2.py`）。
+
 ## さらに複雑な例（元記事の具体例、続き）
 
 AtCoder公式記事で挙げられている残りの具体例。いずれも乱数ブルートフォースで動作確認済み。
