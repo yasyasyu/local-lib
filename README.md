@@ -36,6 +36,7 @@
 | `wavelet_matrix.py` | ウェーブレット行列（変更のない整数列の区間k番目・値の範囲の個数・前後の値をO(log σ)で取得） |
 | `top2.py` | 値と属性の組の上位2つを保持する（「ある属性を除いた最大値」をO(1)で取得。可換モノイドなのでセグメント木にも載る） |
 | `top_k_sum.py` | 値の追加・削除をしながら、大きい方（小さい方）からK個の和を保つ（Kも途中で変えられる。1点書き換え・スライド窓用。`deletable_heap.py`に依存） |
+| `mex.py` | mex、および値の追加・削除をしながらmexを取る`DynamicMex` |
 
 セグメント木・遅延セグメント木・Fenwick Tree（1次元）など`ac-library-python`にある機能は実装せず、
 [USAGE_SegTree.md](USAGE_SegTree.md)に使い方一覧をまとめている。`fenwick_tree_2d.py`・
