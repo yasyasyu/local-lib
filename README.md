@@ -56,6 +56,7 @@
 | `warshall_floyd.py` | 全点対最短路（ワーシャルフロイド法） |
 | `euler_tour.py` | オイラーツアー（深さ・部分木の管理） |
 | `doubling.py` | ダブリング（写像の高速反復適用） |
+| `functional_graph.py` | Functional Graph（出次数1のグラフ）をサイクルと木に分解する（サイクルまでの距離・入るサイクル・到達できる頂点数、K回移動した先をメモリO(N)・O(log N)で） |
 | `lca.py` | 最小共通祖先（LCA、`doubling.py`に依存） |
 | `tree_order.py` | 再帰を使わない木の走査（BFS順と親。木DPの土台） |
 | `tree_dp.py` | 木DP（根を1つ決めて部分木の値を求める。引数は`rerooting_tree_dp.py`と同じ。`tree_order.py`に依存） |
